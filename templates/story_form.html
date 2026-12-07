@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{% if story %}Chỉnh sửa truyện{% else %}Thêm truyện{% endif %}{% endblock %}
+{% block content %}
+<a class="back" href="/admin">← Quản trị</a>
+<div class="form-wrap"><p class="eyebrow">TÁC PHẨM MỚI</p><h1>{% if story %}Chỉnh sửa truyện{% else %}Thêm truyện{% endif %}</h1>
+{% if error %}<div class="alert">{{ error }}</div>{% endif %}
+<form method="post" enctype="multipart/form-data" class="panel form-stack" action="{% if story %}/admin/story/{{ story.id }}/edit{% else %}/admin/story/new{% endif %}">
+<label>Tên truyện<input name="title" maxlength="180" required value="{{ story.title if story else '' }}" placeholder="Nhập tên truyện"></label>
+<label>Giới thiệu<textarea name="description" rows="4" placeholder="Tóm tắt nội dung truyện...">{{ story.description if story else '' }}</textarea></label>
+<label>Ảnh bìa <span class="muted">(JPG, PNG, WEBP · tối đa 5 MB)</span><input type="file" name="cover" accept="image/jpeg,image/png,image/webp" {% if not story %}required{% endif %}></label>
+{% if story and story.cover_url %}<img class="form-cover" src="{{ story.cover_url }}" alt="Ảnh bìa hiện tại">{% endif %}
+<label>Trạng thái<select name="status"><option value="published" {% if not story or story.status=='published' %}selected{% endif %}>Đăng công khai</option><option value="draft" {% if story and story.status=='draft' %}selected{% endif %}>Lưu bản nháp</option></select></label>
+<button class="primary">Lưu truyện</button>
+</form>
+{% if story %}
+<div class="section-head"><h2>Chương truyện</h2><a class="secondary link-button" href="/admin/story/{{ story.id }}/chapter/new">＋ Thêm chương</a></div>
+<div class="chapter-list">
+{% for chapter in (chapters or []) %}<a href="/admin/chapter/{{ chapter.id }}/edit">{{ chapter.title }} <span>Chỉnh sửa →</span></a>{% endfor %}
+</div>
+<p class="muted">Mở trang truyện để xem danh sách chương. Dùng nút Thêm chương để viết tiếp.</p>
+<div class="danger-zone"><form method="post" action="/admin/story/{{ story.id }}/delete" onsubmit="return confirm('Xóa truyện và toàn bộ chương?')"><button class="danger">Xóa truyện này</button></form></div>
+{% endif %}
+</div>
+{% endblock %}

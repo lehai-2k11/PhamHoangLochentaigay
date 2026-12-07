@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Quản trị · PhamHoangLochentaigay{% endblock %}
+{% block content %}
+<div class="section-head"><div><p class="eyebrow">KHU VỰC CHỦ SỞ HỮU</p><h1>Quản lý thư viện</h1></div><a class="primary link-button" href="/admin/story/new">＋ Thêm truyện</a></div>
+<div class="admin-list">
+{% for story in stories %}
+<div class="admin-row">
+{% if story.cover_url %}<img src="{{ story.cover_url }}" alt="">{% else %}<div class="mini-cover">✦</div>{% endif %}
+<div class="admin-main"><strong>{{ story.title }}</strong><small>{{ story.chapter_count }} chương · {% if story.status == 'published' %}Đã đăng{% else %}Bản nháp{% endif %}</small></div>
+<a class="secondary link-button" href="/admin/story/{{ story.id }}/edit">Quản lý</a>
+</div>
+{% else %}<div class="empty"><h3>Chưa có truyện</h3><p class="muted">Tạo tác phẩm đầu tiên của bạn.</p></div>{% endfor %}
+</div>
+{% endblock %}

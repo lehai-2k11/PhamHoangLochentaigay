@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Thư viện truyện{% endblock %}</title><link rel="stylesheet" href="/static/style.css">
+<script>(()=>{const t=localStorage.getItem("phl-theme");document.documentElement.dataset.theme=t||"dark";})();
+function toggleTheme(){let r=document.documentElement,n=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=n;localStorage.setItem("phl-theme",n);}
+function expandReplies(id,btn){const el=document.getElementById(id);el.classList.toggle("expanded");btn.textContent=el.classList.contains("expanded")?"Thu gọn":"Xem thêm";}
+document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll(".reply p").forEach(p=>{if(p.scrollHeight>p.clientHeight+3){const b=document.createElement("button");b.type="button";b.className="show-more";b.textContent="Xem thêm";b.addEventListener("click",()=>{p.classList.toggle("expanded");b.textContent=p.classList.contains("expanded")?"Thu gọn":"Xem thêm";});p.after(b);}});});
+</script>
+</head><body>
+<header class="topbar"><a class="brand" href="/">THƯ VIỆN TRUYỆN</a><nav>
+<a href="/">Thư viện</a>
+{% if reader %}<a href="/profile">Hồ sơ</a>{% endif %}
+{% if is_admin %}<a href="/admin">Quản trị</a>{% else %}<a href="/login">Quản trị</a>{% endif %}
+<button class="theme-btn" onclick="toggleTheme()" type="button">◐</button>
+{% if reader %}<form action="/reader/logout" method="post" class="inline"><button class="nav-button">Đổi người đọc</button></form>{% endif %}
+{% if is_admin %}<form action="/logout" method="post" class="inline"><button class="nav-button">Đăng xuất</button></form>{% endif %}
+</nav></header>
+<main class="container">{% block content %}{% endblock %}</main>
+<footer>Thư viện truyện · Khi sử dụng, độc giả đồng ý rằng tên hiển thị và lượt xem truyện/chương sẽ được lưu để vận hành website và hiển thị trong khu vực quản trị.</footer>
+</body></html>

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Hồ sơ độc giả{% endblock %}{% block content %}
+<a class="back" href="/">← Thư viện</a><div class="profile-head"><div class="avatar-large">{% if reader.avatar_url %}<img src="{{ reader.avatar_url }}" alt="Ảnh đại diện">{% else %}<img src="/static/avatar-default.svg" alt="Ảnh đại diện mặc định">{% endif %}</div><div><p class="eyebrow">GÓC CÁ NHÂN</p><h1>{{ reader.display_name }}</h1><p class="muted">Thành viên từ {{ reader.created_at.strftime("%d/%m/%Y") }}</p></div></div>
+<div class="profile-grid"><section class="panel"><h2>Chỉnh sửa hồ sơ</h2><form class="form-stack" method="post" action="/profile/update" enctype="multipart/form-data">
+<label>Ảnh đại diện <span class="muted">JPG, PNG hoặc WEBP · tối đa 5 MB</span><input type="file" name="avatar" accept="image/jpeg,image/png,image/webp"></label>
+{% if reader.avatar_url %}{% else %}<p class="muted">Bạn đang dùng ảnh đại diện mặc định.</p>{% endif %}
+<label>Giới thiệu bản thân<textarea name="bio" rows="4" maxlength="300" placeholder="Một vài dòng về bạn...">{{ reader.bio }}</textarea></label>
+<label>Thể loại yêu thích<input name="favorite_genre" maxlength="60" value="{{ reader.favorite_genre }}" placeholder="Ví dụ: phiêu lưu, học đường..."></label><button class="primary">Lưu hồ sơ</button></form>
+{% if reader.avatar_url %}<form method="post" action="/profile/avatar/default" class="default-avatar-form"><button class="secondary">Dùng ảnh mặc định</button></form>{% endif %}
+<hr><h3>Đổi tên hiển thị</h3><form class="form-stack" method="post" action="/reader/rename"><label>Tên độc giả<input name="display_name" maxlength="32" required value="{{ reader.display_name }}"></label><button class="secondary">Cập nhật tên</button></form></section>
+<section class="panel"><h2>Thư viện của tôi</h2><h3>Truyện đã lưu</h3>{% for s in saved_stories %}<p><a href="/story/{{ s.id }}">{{ s.title }}</a></p>{% else %}<p class="muted">Chưa lưu truyện nào.</p>{% endfor %}
+<h3>Chương đã lưu</h3>{% for c in saved_chapters %}<p><a href="/read/{{ c.id }}">{{ c.story_title }} · {{ c.title }}</a></p>{% else %}<p class="muted">Chưa lưu chương nào.</p>{% endfor %}
+<h3>Truyện đã thích</h3>{% for s in liked %}<p><a href="/story/{{ s.id }}">{{ s.title }}</a></p>{% else %}<p class="muted">Chưa thích truyện nào.</p>{% endfor %}</section></div>{% endblock %}

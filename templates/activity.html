@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Hoạt động độc giả{% endblock %}{% block content %}
+<a class="back" href="/admin">← Quản trị</a><p class="eyebrow">TRUNG TÂM QUẢN TRỊ</p><h1>Hoạt động độc giả</h1>
+<section class="panel"><h2>Thông báo</h2>{% for n in notifications %}<div class="activity-row"><div><strong>{{ n.message }}</strong><small>{{ n.created_at.strftime("%d/%m/%Y %H:%M") }} · {{ n.kind }}</small></div><a class="secondary" href="{{ n.target_url }}">Mở</a></div>{% else %}<p class="muted">Chưa có thông báo.</p>{% endfor %}</section>
+<section class="panel activity-panel"><h2>Lịch sử truy cập gần đây</h2><p class="muted">Tên do độc giả tự nhập; không xác minh danh tính thật. Tối đa 300 lượt gần nhất.</p>
+<div class="table-wrap"><table><thead><tr><th>Độc giả</th><th>Truyện</th><th>Chương</th><th>Thời gian</th></tr></thead><tbody>
+{% for a in activity %}<tr><td>{{ a.display_name }}</td><td>{{ a.story_title }}</td><td>{{ a.chapter_title or "Trang truyện" }}</td><td>{{ a.viewed_at.strftime("%d/%m/%Y %H:%M") }}</td></tr>{% else %}<tr><td colspan="4">Chưa có lượt xem.</td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}

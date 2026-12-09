@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Thư viện truyện · PhamHoangLochentaigay{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">THƯ VIỆN SÁNG TÁC</p>
+  <h1>Mỗi câu chuyện mở ra<br>một thế giới riêng.</h1>
+  <p class="muted">Khám phá những câu chuyện được đăng tải tại đây.</p>
+  <form class="search" method="get"><input name="q" value="{{ q }}" placeholder="Tìm tên truyện..."><button class="primary">Tìm kiếm</button></form>
+</section>
+<div class="section-head"><div><p class="eyebrow">KHÁM PHÁ</p><h2>Truyện mới nhất</h2></div>
+{% if is_admin %}<a class="primary link-button" href="/admin/story/new">＋ Thêm truyện</a>{% endif %}</div>
+{% if stories %}
+<div class="book-grid">
+{% for story in stories %}
+<a class="book-card" href="/story/{{ story.id }}">
+  {% if story.cover_url %}<img src="{{ story.cover_url }}" alt="Bìa {{ story.title }}">{% else %}<div class="cover-placeholder">✦</div>{% endif %}
+  <div class="book-info"><h3>{{ story.title }}</h3><p>{{ story.description or "Chưa có giới thiệu." }}</p><span>{{ story.chapter_count }} chương · ♡ {{ story.like_count }} lượt thích</span></div>
+</a>
+{% endfor %}
+</div>
+{% else %}<div class="empty"><div class="empty-icon">✧</div><h3>Chưa có truyện nào</h3><p class="muted">Những câu chuyện mới sẽ xuất hiện tại đây.</p></div>{% endif %}
+{% endblock %}

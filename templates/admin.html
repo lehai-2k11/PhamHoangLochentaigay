@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Quản trị{% endblock %}{% block content %}
+<div class="section-head"><div><p class="eyebrow">KHU VỰC CHỦ SỞ HỮU</p><h1>Quản lý thư viện</h1></div><a class="primary" href="/admin/story/new">＋ Thêm truyện</a></div>
+<div class="admin-actions"><a class="secondary" href="/admin/activity">🔔 Hoạt động & thông báo{% if unread %} · {{ unread }} mới{% endif %}</a></div>
+<div class="admin-list">{% for story in stories %}<div class="admin-row">{% if story.cover_url %}<img src="{{ story.cover_url }}" alt="">{% else %}<div class="mini-cover">✦</div>{% endif %}<div class="admin-main"><strong>{{ story.title }}</strong><small>{{ story.chapter_count }} chương · {% if story.status=='published' %}Đã đăng{% else %}Bản nháp{% endif %}</small></div><a class="secondary" href="/admin/story/{{ story.id }}/edit">Quản lý</a></div>{% else %}<div class="empty"><h3>Chưa có truyện</h3></div>{% endfor %}</div>{% endblock %}

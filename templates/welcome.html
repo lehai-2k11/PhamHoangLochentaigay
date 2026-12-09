@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Chào mừng độc giả{% endblock %}{% block content %}
+<div class="welcome-wrap"><div class="welcome-mark">✦</div><p class="eyebrow">CHÀO MỪNG BẠN ĐẾN VỚI THƯ VIỆN</p><h1>Bạn muốn được gọi là gì?</h1>
+<p class="muted">Chỉ cần nhập tên hiển thị để bắt đầu đọc. Tên sẽ được lưu trên trình duyệt này để lần sau bạn không cần nhập lại.</p>
+{% if error %}<div class="alert">{{ error }}</div>{% endif %}
+<form class="panel form-stack" method="post" action="/reader/start"><label>Tên độc giả<input name="display_name" maxlength="32" required autofocus placeholder="Ví dụ: Minh Anh"></label><button class="primary">Bắt đầu đọc →</button></form>
+<p class="privacy-note">Lưu ý: tên bạn nhập và các truyện/chương bạn mở sẽ được lưu để hiển thị trong khu vực quản trị. Đây là tên tự khai báo, không xác minh danh tính thật.</p></div>{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Đăng nhập quản trị{% endblock %}
+{% block content %}
+<div class="form-wrap narrow"><p class="eyebrow">KHU VỰC RIÊNG</p><h1>Đăng nhập</h1><p class="muted">Chỉ chủ website được phép quản lý truyện.</p>
+{% if error %}<div class="alert">{{ error }}</div>{% endif %}
+<form method="post" class="panel form-stack">
+<label>Tên đăng nhập<input name="username" autocomplete="username" required></label>
+<label>Mật khẩu<input type="password" name="password" autocomplete="current-password" required></label>
+<button class="primary">Đăng nhập</button>
+</form></div>
+{% endblock %}
